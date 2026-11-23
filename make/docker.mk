@@ -14,8 +14,13 @@ RUSTFS_REGION				?= eu-west-3
 RUSTFS_ACCESS_KEY			?= $(shell $(random_hash))
 RUSTFS_SECRET_KEY			?= $(shell $(random_hash))
 
-RUSTFS_TLS_KEY				?= ~/.ssl/rustfs/rustfs.key
-RUSTFS_TLS_CERT				?= ~/.ssl/rustfs/rustfs.crt
+ifndef RUSTFS_TLS_KEY
+$(error variable RUSTFS_TLS_KEY is undefined)
+endif
+
+ifndef RUSTFS_TLS_CERT
+$(error variable RUSTFS_TLS_CERT is undefined)
+endif
 
 .PHONY: config
 config: # 🐋 Renders the Docker Compose file

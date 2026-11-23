@@ -8,6 +8,17 @@
 - [Docker Compose]
 - [GNU Make]
 
+## Configuration
+
+Create the `.env.local` [extra environment file] to persist RustFS TLS and credentials [environment variables] accross the project lifecycle.
+
+```shell
+RUSTFS_TLS_CERT=~/.ssl/rustfs/rustfs.crt
+RUSTFS_TLS_KEY=~/.ssl/rustfs/rustfs.key
+RUSTFS_ACCESS_KEY=MyRustFSAccessKey
+RUSTFS_SECRET_KEY=MyRustFSSecretKey123!
+```
+
 ## Usage
 
 Operations are organized as make recipes, just run `make` to see the list of available targets.
@@ -50,8 +61,8 @@ Those are the variables being persisted to the [`.env`] file when running `make`
 | `RUSTFS_REGION`           | The [RustFS] S3 API region                                    | `eu-west-3`
 | `RUSTFS_ACCESS_KEY`       | The [RustFS Credentials] access key                           | random hash
 | `RUSTFS_SECRET_KEY`       | The [RustFS Credentials] secret key                           | random hash
-| `RUSTFS_TLS_KEY`          | The [RustFS TLS] key                                          | `~/.ssl/rustfs/rustfs.key`
-| `RUSTFS_TLS_CERT`         | The [RustFS TLS] certificate                                  | `~/.ssl/rustfs/rustfs.crt`
+| `RUSTFS_TLS_KEY`          | The [RustFS TLS] key                                          | null
+| `RUSTFS_TLS_CERT`         | The [RustFS TLS] certificate                                  | null
 
 [RustFS]: https://github.com/rustfs/rustfs
 [Docker]: https://www.docker.com/
@@ -63,3 +74,4 @@ Those are the variables being persisted to the [`.env`] file when running `make`
 [restart policy]: https://docs.docker.com/reference/compose-file/services/#restart
 [RustFS TLS]: https://docs.rustfs.com/en/integration/tls-configured
 [RustFS Credentials]: https://docs.rustfs.com/en/reference/environment-variables#credentials--internal
+[extra environment file]: ./make/base/docs/env.md#extra-environment-files

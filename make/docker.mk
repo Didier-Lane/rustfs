@@ -1,8 +1,8 @@
 COMPOSE_PROJECT_NAME		?= rustfs
 
 # https://hub.docker.com/r/rustfs/rustfs
-RUSTFS_VERSION				?= 1.0.6
-RUSTFS_DIGEST				?= sha256:0dff1515b3c52b5ce8c5df2263420c7f93ae1c5d07cca79e19e57cff86b84c85
+RUSTFS_VERSION				?= 1.0.7
+RUSTFS_DIGEST				?= sha256:d56a18b722567850f35bb11f9767d145809e5a98548d4fd3b20fd77318db8774
 
 # Docker container restart policy
 RESTART_POLICY				?= unless-stopped

@@ -1,5 +1,15 @@
 name: &project_name ${COMPOSE_PROJECT_NAME}
 
+secrets:
+  access_key:
+    environment: "RUSTFS_ACCESS_KEY"
+  secret_key:
+    environment: "RUSTFS_SECRET_KEY"
+  tls_cert:
+    file: "${RUSTFS_TLS_CERT}"
+  tls_key:
+    file: "${RUSTFS_TLS_KEY}"
+
 services:
   rustfs:
     image: rustfs/rustfs:${RUSTFS_VERSION}@${RUSTFS_DIGEST}
@@ -21,11 +31,13 @@ services:
     secrets:
       - access_key
       - secret_key
+      - source: tls_cert
+        target: rustfs_cert.pem
+      - source: tls_key
+        target: rustfs_key.pem
     volumes:
       - data:/data
       - logs:/app/logs
-      - ${RUSTFS_TLS_KEY}:/run/secrets/rustfs_key.pem:ro,z
-      - ${RUSTFS_TLS_CERT}:/run/secrets/rustfs_cert.pem:ro,z
     restart: ${RESTART_POLICY}
     healthcheck:
       test: |
@@ -36,12 +48,6 @@ services:
       retries: 3
       start_period: 10s
       start_interval: 10s
-
-secrets:
-  access_key:
-    environment: "RUSTFS_ACCESS_KEY"
-  secret_key:
-    environment: "RUSTFS_SECRET_KEY"
 
 networks:
   default:
